@@ -12,7 +12,22 @@
 <body>
     <h1>🌞 UV Index Dashboard</h1>
     <p class="uv-value">Today's UV Index: {{ uv_index }}</p>
-    <p class="suggestion">{{ suggestion }}</p>
+    {% if uv_index != "Not Available" %}
+        <p class="suggestion">
+            {% if uv_index|float < 3 %}
+                Low risk. Enjoy your day!
+            {% elif uv_index|float < 6 %}
+                Moderate risk. Use sunscreen.
+            {% elif uv_index|float < 8 %}
+                High risk. Wear hat and sunglasses.
+            {% else %}
+                Very high risk! Stay indoors during peak hours.
+            {% endif %}
+        </p>
+    {% endif %}
 </body>
 </html>
+
+
+
 
